@@ -1,0 +1,21 @@
+# Fichiers sensibles
+php/config.php
+.env
+*.env
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Scripts de génération (optionnel de garder)
+# generate_sprites.py
+# generate_icons.py

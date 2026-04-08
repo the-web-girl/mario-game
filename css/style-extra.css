@@ -1,0 +1,172 @@
+/* ===================================
+   STYLE-EXTRA.CSS – Compléments RGAA
+   Media queries print, high-contrast,
+   animations avancées, score HUD anim
+   =================================== */
+
+/* ---- Impression ---- */
+@media print {
+  header, footer, .mobile-controls, .keyboard-hint, nav { display: none !important; }
+  #screen-scores { display: flex !important; }
+  .scores-table { font-size: 10pt; color: #000; }
+  body { background: #fff; color: #000; }
+}
+
+/* ---- Focus amélioré pour mode clavier ---- */
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-nav:focus-visible,
+.ctrl-btn:focus-visible,
+#player-name:focus-visible {
+  outline: 3px solid #f8d800;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(248,216,0,0.25);
+}
+
+/* ---- Animation d'entrée des écrans ---- */
+.screen.active {
+  animation: screen-fade-in 0.25s ease-out;
+}
+@keyframes screen-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- HUD flash sur changement de score ---- */
+@keyframes hud-flash {
+  0%   { color: #f8d800; transform: scale(1); }
+  50%  { color: #fff;    transform: scale(1.15); }
+  100% { color: #f8d800; transform: scale(1); }
+}
+.hud-flash {
+  animation: hud-flash 0.35s ease-out;
+}
+
+/* ---- Overlay transition ---- */
+.overlay:not(.hidden) {
+  animation: overlay-in 0.2s ease-out;
+}
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---- Étoiles de fond pour niveau 1-2 (nuit) ---- */
+.stars-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.stars-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 15%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 40%, #fff 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 70%, #fff 0%, transparent 100%),
+    radial-gradient(2px 2px at 20% 80%, #ffe 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 90%, #fff 0%, transparent 100%);
+  opacity: 0.6;
+}
+
+/* ---- Loading spinner ---- */
+.spinner {
+  width: 32px; height: 32px;
+  border: 4px solid rgba(248,216,0,0.2);
+  border-top-color: #f8d800;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Scores table hover ---- */
+.scores-table tbody tr:hover td {
+  background: rgba(248,216,0,0.08);
+  transition: background 0.15s;
+}
+.scores-table tbody tr:first-child td {
+  background: rgba(248,216,0,0.12);
+}
+
+/* ---- Boutons dans les overlays ---- */
+.overlay .btn-primary,
+.overlay .btn-secondary {
+  min-width: 200px;
+  text-align: center;
+}
+
+/* ---- Canvas pixelisé sur tous les navigateurs ---- */
+#game-canvas {
+  -ms-interpolation-mode: nearest-neighbor;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ---- Badge niveau dans HUD ---- */
+#hud-level {
+  color: #7effc0;
+}
+
+/* ---- Coins counter pulse ---- */
+@keyframes coin-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.3); color: #fff; }
+}
+.coin-pulse {
+  animation: coin-pulse 0.3s ease-out;
+}
+
+/* ---- Lives counter shake ---- */
+@keyframes life-lost {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-4px); }
+  40%       { transform: translateX(4px); }
+  60%       { transform: translateX(-3px); }
+  80%       { transform: translateX(3px); }
+}
+.life-lost {
+  animation: life-lost 0.4s ease-out;
+  color: #ff4444 !important;
+}
+
+/* ---- Bouton start pulse ---- */
+#btn-start {
+  animation: btn-pulse 1.5s ease-in-out infinite;
+}
+@keyframes btn-pulse {
+  0%, 100% { box-shadow: 0 4px 0 #800; }
+  50%       { box-shadow: 0 4px 20px rgba(229,34,34,0.5), 0 4px 0 #800; }
+}
+#btn-start:hover { animation: none; }
+
+/* ---- Responsive tablette ---- */
+@media (min-width: 601px) and (max-width: 900px) {
+  .mobile-controls { display: flex; }
+  .keyboard-hint { display: none; }
+}
+
+/* ---- Très petits écrans ---- */
+@media (max-width: 320px) {
+  .game-title { font-size: 0.5rem; }
+  .ctrl-btn { width: 42px; height: 42px; font-size: 0.9rem; }
+  .hud { padding: 4px; gap: 2px; }
+  .hud-label { display: none; }
+}
+
+/* ---- Attribut aria-busy ---- */
+[aria-busy="true"] { cursor: wait; }
+
+/* ---- Reduce motion: désactiver toutes animations ---- */
+@media (prefers-reduced-motion: reduce) {
+  .pixel-mario { animation: none; }
+  #btn-start   { animation: none; }
+  .screen.active { animation: none; }
+  .overlay:not(.hidden) { animation: none; }
+  .spinner { animation: spin 2s linear infinite; } /* garder mais ralentir */
+}

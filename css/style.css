@@ -1,0 +1,423 @@
+/* ===================================
+   SUPER MARIO CLONE – STYLES RGAA
+   =================================== */
+
+/* ---- Variables ---- */
+:root {
+  --blue-sky: #5c94fc;
+  --blue-dark: #1a3a8f;
+  --red-mario: #e52222;
+  --yellow-coin: #f8d800;
+  --green-pipe: #1c7a1c;
+  --brown-ground: #8b4513;
+  --white: #ffffff;
+  --black: #000000;
+  --orange: #e87000;
+  --gray-hud: #1a1a2e;
+
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-ui: 'Press Start 2P', monospace;
+
+  --focus-outline: 3px solid #f8d800;
+  --focus-offset: 2px;
+
+  --canvas-max: 800px;
+  --hud-h: 56px;
+  --transition: 0.18s ease;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-ui);
+  background: var(--blue-sky);
+  color: var(--white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ---- Skip Link (RGAA) ---- */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--yellow-coin);
+  color: var(--black);
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  text-decoration: none;
+  z-index: 9999;
+  border-radius: 0 0 4px 0;
+  transition: top var(--transition);
+}
+.skip-link:focus { top: 0; outline: var(--focus-outline) solid; }
+
+/* ---- Focus global (RGAA) ---- */
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  border-radius: 2px;
+}
+
+/* ---- Header ---- */
+header {
+  background: var(--gray-hud);
+  border-bottom: 4px solid var(--red-mario);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.game-title {
+  font-size: clamp(0.7rem, 2.5vw, 1rem);
+  color: var(--yellow-coin);
+  text-shadow: 3px 3px 0 var(--red-mario);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-nav {
+  background: transparent;
+  border: 2px solid var(--yellow-coin);
+  color: var(--yellow-coin);
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background var(--transition), color var(--transition);
+}
+.btn-nav:hover, .btn-nav[aria-pressed="true"] {
+  background: var(--yellow-coin);
+  color: var(--black);
+}
+
+/* ---- Main ---- */
+main { flex: 1; display: flex; flex-direction: column; position: relative; }
+
+/* ---- Screens ---- */
+.screen { display: none; flex-direction: column; align-items: center; padding: 24px 16px; min-height: 100%; }
+.screen.active { display: flex; }
+
+/* ---- HOME ---- */
+#screen-home { background: linear-gradient(180deg, #5c94fc 0%, #3060c0 60%, #8b4513 60%, #8b4513 70%, #4a8f00 70%, #4a8f00 100%); }
+.home-content {
+  background: rgba(0,0,0,0.75);
+  border: 4px solid var(--yellow-coin);
+  border-radius: 8px;
+  padding: 32px 24px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+.home-content h2 { font-size: clamp(0.8rem, 3vw, 1.2rem); color: var(--yellow-coin); }
+.home-content p { font-size: 0.6rem; line-height: 1.8; color: #ccc; }
+
+/* Pixel Mario décoratif */
+.pixel-mario {
+  width: 64px;
+  height: 64px;
+  background: url('assets/sprites/mario_idle.png') no-repeat center/contain;
+  image-rendering: pixelated;
+  animation: mario-bounce 0.5s infinite alternate;
+}
+@keyframes mario-bounce { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+
+/* Form */
+#form-player { display: flex; flex-direction: column; gap: 8px; width: 100%; align-items: center; }
+#form-player label { font-size: 0.6rem; color: var(--white); }
+#player-name {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  padding: 10px 14px;
+  border: 3px solid var(--yellow-coin);
+  border-radius: 4px;
+  background: var(--gray-hud);
+  color: var(--white);
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+}
+#player-name::placeholder { color: #888; }
+.hint { font-size: 0.5rem; color: #aaa; }
+
+/* ---- Buttons ---- */
+.btn-primary, .btn-secondary {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  letter-spacing: 1px;
+  min-width: 160px;
+}
+.btn-primary {
+  background: var(--red-mario);
+  color: var(--white);
+  box-shadow: 0 4px 0 #800;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #800; }
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #800; }
+.btn-secondary {
+  background: var(--gray-hud);
+  color: var(--yellow-coin);
+  border: 2px solid var(--yellow-coin);
+  box-shadow: 0 4px 0 #444;
+}
+.btn-secondary:hover { background: var(--yellow-coin); color: var(--black); }
+
+/* ---- GAME SCREEN ---- */
+#screen-game {
+  background: var(--blue-sky);
+  padding: 0;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* HUD */
+.hud {
+  background: var(--gray-hud);
+  border-bottom: 4px solid #000;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 6px 8px;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: var(--hud-h);
+}
+.hud-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hud-label { font-size: 0.45rem; color: #aaa; letter-spacing: 1px; }
+.hud-item span:last-child { font-size: clamp(0.6rem, 2vw, 0.85rem); color: var(--yellow-coin); }
+
+/* Canvas */
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: var(--canvas-max);
+  margin: 0 auto;
+}
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: var(--canvas-max);
+  image-rendering: pixelated;
+  background: var(--blue-sky);
+  border-bottom: 4px solid #000;
+  cursor: default;
+}
+#game-canvas:focus { outline: var(--focus-outline); outline-offset: 0; }
+
+/* Overlays */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 50;
+}
+.overlay.hidden { display: none; }
+.overlay h2 { font-size: clamp(0.8rem, 3vw, 1.4rem); color: var(--yellow-coin); text-shadow: 3px 3px 0 var(--red-mario); }
+.overlay p { font-size: 0.65rem; color: #ccc; }
+
+/* Mobile controls */
+.mobile-controls {
+  width: 100%;
+  max-width: var(--canvas-max);
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: rgba(0,0,0,0.6);
+  gap: 8px;
+}
+.controls-left, .controls-right { display: flex; gap: 8px; }
+.controls-center { display: flex; }
+.ctrl-btn {
+  width: 56px;
+  height: 56px;
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  color: var(--white);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background var(--transition);
+}
+.ctrl-btn:active, .ctrl-btn.pressed { background: rgba(255,255,255,0.4); }
+.ctrl-jump { background: rgba(0,200,100,0.3); border-color: #0c8; font-size: 1rem; }
+.ctrl-run { background: rgba(200,50,0,0.3); border-color: #e52; font-size: 0.9rem; }
+.ctrl-small { width: 44px; height: 44px; font-size: 0.9rem; }
+
+.keyboard-hint {
+  font-size: 0.45rem;
+  color: rgba(255,255,255,0.5);
+  padding: 6px 12px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+kbd {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-family: var(--font-pixel);
+  font-size: 0.45rem;
+}
+
+/* ---- SCORES ---- */
+#screen-scores { background: var(--gray-hud); min-height: 100vh; gap: 20px; }
+#screen-scores h2 { font-size: clamp(0.8rem, 3vw, 1.2rem); color: var(--yellow-coin); text-shadow: 2px 2px 0 var(--red-mario); }
+#scores-loading { font-size: 0.6rem; color: #aaa; animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.scores-table {
+  width: 100%;
+  max-width: 600px;
+  border-collapse: collapse;
+  font-size: 0.55rem;
+}
+.scores-table caption { font-size: 0.5rem; color: #888; margin-bottom: 8px; text-align: left; }
+.scores-table th {
+  background: var(--red-mario);
+  color: var(--white);
+  padding: 10px 8px;
+  text-align: left;
+  letter-spacing: 0.5px;
+  border: 2px solid #000;
+}
+.scores-table td {
+  padding: 8px;
+  border: 1px solid #333;
+  color: #ddd;
+  vertical-align: middle;
+}
+.scores-table tr:nth-child(even) td { background: rgba(255,255,255,0.05); }
+.scores-table tr:first-child td { color: var(--yellow-coin); font-size: 0.65rem; }
+.rank-medal { font-size: 1rem; }
+
+/* ---- HELP ---- */
+#screen-help { background: linear-gradient(180deg, var(--gray-hud) 0%, #0d1b4b 100%); min-height: 100vh; gap: 20px; }
+#screen-help h2 { font-size: clamp(0.8rem, 3vw, 1.2rem); color: var(--yellow-coin); text-shadow: 2px 2px 0 var(--red-mario); }
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  max-width: 700px;
+  width: 100%;
+}
+.help-card {
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 16px;
+}
+.help-card h3 { font-size: 0.6rem; color: var(--yellow-coin); margin-bottom: 12px; }
+.help-card dl dt { font-size: 0.5rem; color: #ccc; margin-top: 6px; }
+.help-card dl dd { font-size: 0.5rem; color: #888; margin-left: 8px; margin-bottom: 4px; }
+.help-card ul { list-style: none; }
+.help-card ul li { font-size: 0.5rem; color: #ccc; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.08); line-height: 1.6; }
+
+/* ---- Footer ---- */
+footer {
+  background: var(--gray-hud);
+  border-top: 4px solid var(--red-mario);
+  text-align: center;
+  padding: 12px;
+  font-size: 0.45rem;
+  color: #888;
+  line-height: 2;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 600px) {
+  .mobile-controls { display: flex; }
+  .keyboard-hint { display: none; }
+  .hud-label { font-size: 0.38rem; }
+  .hud-item span:last-child { font-size: 0.65rem; }
+  .home-content { padding: 20px 14px; }
+  header { padding: 8px 10px; }
+  .game-title { font-size: 0.65rem; }
+}
+@media (max-width: 400px) {
+  .ctrl-btn { width: 48px; height: 48px; font-size: 1rem; }
+}
+
+/* ---- HIGH CONTRAST (RGAA) ---- */
+@media (forced-colors: active) {
+  .btn-primary, .btn-secondary, .btn-nav { border: 2px solid ButtonText; }
+  #game-canvas { border: 2px solid ButtonText; }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --blue-sky: #2a4a8a; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---- Notifications ---- */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: var(--gray-hud);
+  border: 2px solid var(--yellow-coin);
+  color: var(--yellow-coin);
+  font-size: 0.6rem;
+  padding: 10px 20px;
+  border-radius: 6px;
+  z-index: 9000;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Score popup in game */
+.score-popup {
+  position: absolute;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  color: var(--yellow-coin);
+  text-shadow: 1px 1px 0 #000;
+  pointer-events: none;
+  animation: score-float 1s ease-out forwards;
+  z-index: 20;
+}
+@keyframes score-float {
+  0%   { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-40px); }
+}

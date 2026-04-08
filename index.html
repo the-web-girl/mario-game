@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Super Mario Clone – Jeu de plateforme accessible, responsive, avec classement en ligne." />
+  <meta name="theme-color" content="#5c94fc" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Super Mario Clone</title>
+
+  <!-- Accessibilité RGAA : skip link -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style-extra.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Skip link RGAA -->
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <header role="banner">
+    <h1 class="game-title" aria-label="Super Mario Clone">
+      <span aria-hidden="true">🍄</span> Super Mario Clone
+    </h1>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><button id="btn-play" class="btn-nav" aria-pressed="false">Jouer</button></li>
+        <li><button id="btn-scores" class="btn-nav" aria-pressed="false">Classement</button></li>
+        <li><button id="btn-help" class="btn-nav" aria-pressed="false">Aide</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" role="main">
+
+    <!-- Écran d'accueil -->
+    <section id="screen-home" class="screen active" aria-label="Écran d'accueil">
+      <div class="home-content">
+        <div class="mario-logo" aria-hidden="true">
+          <div class="pixel-mario"></div>
+        </div>
+        <h2>Bienvenue !</h2>
+        <p>Un clone de Super Mario Bros jouable dans votre navigateur.<br>Sauvez le Royaume Champignon !</p>
+        <form id="form-player" aria-label="Entrer votre nom de joueur">
+          <label for="player-name">Votre pseudo :</label>
+          <input type="text" id="player-name" name="player-name" maxlength="20"
+                 placeholder="Mario" autocomplete="nickname"
+                 aria-required="true" aria-describedby="name-hint" />
+          <span id="name-hint" class="hint">Entre 2 et 20 caractères</span>
+          <button type="submit" class="btn-primary" id="btn-start">
+            <span aria-hidden="true">▶</span> Commencer
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Écran de jeu -->
+    <section id="screen-game" class="screen" aria-label="Écran de jeu" aria-live="polite">
+      <div class="hud" role="status" aria-label="Informations de jeu">
+        <div class="hud-item">
+          <span class="hud-label">SCORE</span>
+          <span id="hud-score" aria-label="Score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">VIES</span>
+          <span id="hud-lives" aria-label="Vies restantes">3</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">PIÈCES</span>
+          <span id="hud-coins" aria-label="Pièces collectées">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">TEMPS</span>
+          <span id="hud-time" aria-label="Temps restant">300</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">NIVEAU</span>
+          <span id="hud-level" aria-label="Niveau actuel">1-1</span>
+        </div>
+      </div>
+
+      <!-- Canvas du jeu -->
+      <div class="canvas-wrapper" id="canvas-wrapper">
+        <canvas id="game-canvas" width="800" height="450"
+                role="img"
+                aria-label="Zone de jeu – utilisez les flèches ou ZQSD pour vous déplacer, espace pour sauter"
+                tabindex="0">
+          Votre navigateur ne supporte pas le canvas HTML5.
+        </canvas>
+
+        <!-- Overlays -->
+        <div id="overlay-pause" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <h2 id="pause-title">⏸ Pause</h2>
+          <button id="btn-resume" class="btn-primary">Reprendre</button>
+          <button id="btn-quit" class="btn-secondary">Quitter</button>
+        </div>
+
+        <div id="overlay-gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="go-title">
+          <h2 id="go-title">💀 Game Over</h2>
+          <p id="go-score">Score final : <strong id="go-score-val">0</strong></p>
+          <button id="btn-retry" class="btn-primary">Rejouer</button>
+          <button id="btn-save-score" class="btn-secondary">Sauvegarder le score</button>
+          <button id="btn-home" class="btn-secondary">Accueil</button>
+        </div>
+
+        <div id="overlay-win" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+          <h2 id="win-title">🎉 Niveau terminé !</h2>
+          <p>Score : <strong id="win-score">0</strong></p>
+          <button id="btn-next-level" class="btn-primary">Niveau suivant</button>
+          <button id="btn-save-win" class="btn-secondary">Sauvegarder le score</button>
+        </div>
+      </div>
+
+      <!-- Contrôles mobiles -->
+      <div class="mobile-controls" role="group" aria-label="Contrôles tactiles">
+        <div class="controls-left">
+          <button class="ctrl-btn" id="ctrl-left" aria-label="Aller à gauche" data-key="ArrowLeft">◀</button>
+          <button class="ctrl-btn" id="ctrl-right" aria-label="Aller à droite" data-key="ArrowRight">▶</button>
+        </div>
+        <div class="controls-right">
+          <button class="ctrl-btn ctrl-jump" id="ctrl-jump" aria-label="Sauter" data-key="Space">🅰</button>
+          <button class="ctrl-btn ctrl-run" id="ctrl-run" aria-label="Courir" data-key="ShiftLeft">🅱</button>
+        </div>
+        <div class="controls-center">
+          <button class="ctrl-btn ctrl-small" id="ctrl-pause" aria-label="Pause">⏸</button>
+        </div>
+      </div>
+
+      <!-- Contrôles clavier (description) -->
+      <div class="keyboard-hint" aria-label="Contrôles clavier">
+        <kbd>←→</kbd> Déplacer &nbsp;
+        <kbd>↑</kbd>/<kbd>Espace</kbd> Sauter &nbsp;
+        <kbd>Shift</kbd> Courir &nbsp;
+        <kbd>P</kbd>/<kbd>Echap</kbd> Pause
+      </div>
+    </section>
+
+    <!-- Écran classement -->
+    <section id="screen-scores" class="screen" aria-label="Tableau des scores" aria-live="polite">
+      <h2>🏆 Classement</h2>
+      <div id="scores-loading" aria-live="polite" aria-busy="true">Chargement…</div>
+      <table id="scores-table" class="scores-table" aria-label="Top 10 des meilleurs scores" hidden>
+        <caption>Les 10 meilleurs joueurs</caption>
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Pseudo</th>
+            <th scope="col">Score</th>
+            <th scope="col">Niveau</th>
+            <th scope="col">Date</th>
+          </tr>
+        </thead>
+        <tbody id="scores-tbody"></tbody>
+      </table>
+      <button id="btn-scores-back" class="btn-secondary">← Retour</button>
+    </section>
+
+    <!-- Écran aide -->
+    <section id="screen-help" class="screen" aria-label="Aide et contrôles">
+      <h2>❓ Aide & Contrôles</h2>
+      <div class="help-grid">
+        <article class="help-card">
+          <h3>🎮 Contrôles clavier</h3>
+          <dl>
+            <dt><kbd>←</kbd> / <kbd>→</kbd> ou <kbd>Q</kbd>/<kbd>D</kbd></dt><dd>Se déplacer</dd>
+            <dt><kbd>↑</kbd>, <kbd>Z</kbd> ou <kbd>Espace</kbd></dt><dd>Sauter</dd>
+            <dt><kbd>Shift</kbd></dt><dd>Courir</dd>
+            <dt><kbd>P</kbd> ou <kbd>Echap</kbd></dt><dd>Pause</dd>
+          </dl>
+        </article>
+        <article class="help-card">
+          <h3>🍄 Objets</h3>
+          <ul>
+            <li><span aria-hidden="true">🍄</span> Champignon Super – grandir</li>
+            <li><span aria-hidden="true">⭐</span> Étoile – invincibilité temporaire</li>
+            <li><span aria-hidden="true">🪙</span> Pièce – +200 points</li>
+            <li><span aria-hidden="true">🌸</span> Fleur de feu – tirer des boules</li>
+          </ul>
+        </article>
+        <article class="help-card">
+          <h3>👾 Ennemis</h3>
+          <ul>
+            <li><span aria-hidden="true">🍄</span> Goomba – sauter dessus pour éliminer</li>
+            <li><span aria-hidden="true">🐢</span> Koopa – frapper pour obtenir la carapace</li>
+          </ul>
+        </article>
+        <article class="help-card">
+          <h3>♿ Accessibilité</h3>
+          <ul>
+            <li>Compatible lecteur d'écran (RGAA)</li>
+            <li>Navigation au clavier complète</li>
+            <li>Contrôles tactiles sur mobile</li>
+            <li>Contraste élevé disponible</li>
+          </ul>
+        </article>
+      </div>
+      <button id="btn-help-back" class="btn-secondary">← Retour</button>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <p>Super Mario Clone &copy; 2024 – Projet éducatif non commercial.<br>
+    <small>Mario est une marque déposée de Nintendo Co., Ltd.</small></p>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

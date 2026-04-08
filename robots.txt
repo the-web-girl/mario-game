@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /php/db.php
+Disallow: /php/config.php
+Disallow: /sql/
+Disallow: /logs/
